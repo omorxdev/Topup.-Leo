@@ -1,0 +1,1629 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>লিও টপ আপ (Leo Top Up) — Free Fire Diamond Top-Up</title>
+  <meta name="theme-color" content="#0b74d1" />
+  <meta name="description" content="লিও টপ আপ — Free Fire top-up website" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #f2f5f9;
+      --bg-card: #ffffff;
+      --brand-blue: #0b74d1;
+      --brand-blue-dark: #07559c;
+      --brand-navy: #0e2444;
+      --accent-cyan: #00a8e8;
+      --accent-orange: #ff6b00;
+      --accent-green: #0f9d58;
+      --text-main: #132238;
+      --text-muted: #5b6d85;
+      --border-soft: #e2e8f0;
+      --shadow-sm: 0 2px 8px rgba(14, 36, 68, 0.06);
+      --shadow-md: 0 8px 24px rgba(14, 36, 68, 0.12);
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Hind Siliguri', 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100vh;
+      background: var(--bg-page);
+      position: relative;
+      padding-bottom: 84px;
+      box-shadow: 0 0 40px rgba(14, 36, 68, 0.08);
+    }
+
+    /* Top Header */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      cursor: pointer;
+      min-width: 0;
+    }
+
+    .brand-logo-svg {
+      width: 42px;
+      height: 42px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 2px 5px rgba(11, 116, 209, 0.25));
+    }
+
+    .brand-text-wrap {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.05;
+      min-width: 0;
+    }
+
+    .brand-en {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: 0.4px;
+      color: var(--brand-navy);
+      white-space: nowrap;
+    }
+
+    .brand-en span {
+      color: var(--brand-blue);
+    }
+
+    .brand-bn {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent-orange);
+      white-space: nowrap;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .btn-share {
+      background: #eef6ff;
+      color: var(--brand-blue);
+      border: 1px solid #cce3ff;
+      border-radius: 8px;
+      padding: 7px 9px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: inherit;
+    }
+
+    .btn-share:active {
+      transform: scale(0.97);
+    }
+
+    .btn-login {
+      background: linear-gradient(135deg, var(--brand-blue), var(--brand-blue-dark));
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 13px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(11, 116, 209, 0.28);
+      font-family: inherit;
+      white-space: nowrap;
+    }
+
+    .btn-login:active {
+      transform: scale(0.97);
+    }
+
+    .btn-login.logged-in {
+      background: linear-gradient(135deg, #0f9d58, #0b7a43);
+      box-shadow: 0 3px 10px rgba(15, 157, 88, 0.28);
+    }
+
+    /* Notice Bar */
+    .notice-bar {
+      margin: 10px 14px 0;
+      background: #ffffff;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-soft);
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .notice-badge {
+      background: linear-gradient(135deg, var(--brand-blue), #0088ff);
+      color: #fff;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 11px;
+      padding: 9px 10px;
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .notice-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #7effb2;
+      box-shadow: 0 0 6px #7effb2;
+    }
+
+    .notice-marquee {
+      flex: 1;
+      overflow: hidden;
+      padding: 0 8px;
+      white-space: nowrap;
+    }
+
+    .notice-text {
+      display: inline-block;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-main);
+      animation: tickerMove 16s linear infinite;
+    }
+
+    @keyframes tickerMove {
+      0% { transform: translateX(35%); }
+      100% { transform: translateX(-100%); }
+    }
+
+    .notice-close {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 16px;
+      padding: 6px 10px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    /* Promo Banner */
+    .promo-banner {
+      margin: 12px 14px 0;
+      border-radius: var(--radius-md);
+      background: linear-gradient(125deg, #091e3a 0%, #0d4b8c 55%, #0088cc 100%);
+      color: #fff;
+      padding: 14px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      cursor: pointer;
+    }
+
+    .promo-banner::after {
+      content: "50% OFF";
+      position: absolute;
+      right: -12px;
+      bottom: -14px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 46px;
+      font-weight: 900;
+      color: rgba(255, 255, 255, 0.08);
+      pointer-events: none;
+    }
+
+    .promo-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .promo-pill {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+
+    .pay-badges {
+      display: flex;
+      gap: 5px;
+    }
+
+    .pay-tag {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: #fff;
+    }
+
+    .pay-tag.bkash { color: #e2136e; }
+    .pay-tag.nagad { color: #f36f21; }
+
+    .promo-title {
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: 4px;
+    }
+
+    .promo-title span {
+      color: #ffe047;
+    }
+
+    .promo-sub {
+      font-size: 12.5px;
+      color: #dceeff;
+      margin-bottom: 10px;
+    }
+
+    .promo-cta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .promo-btn {
+      background: linear-gradient(135deg, #ff8800, #ff5500);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      box-shadow: 0 4px 12px rgba(255, 107, 0, 0.38);
+    }
+
+    .promo-num {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      background: rgba(0, 0, 0, 0.25);
+      padding: 5px 9px;
+      border-radius: 7px;
+    }
+
+    /* Quick Action Row */
+    .quick-actions {
+      margin: 12px 14px 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .quick-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      text-align: left;
+      font-family: inherit;
+    }
+
+    .quick-btn:active {
+      transform: scale(0.98);
+    }
+
+    .quick-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .quick-icon.tg { background: #e3f4fd; color: #0088cc; }
+    .quick-icon.grp { background: #e8f5ee; color: #0f9d58; }
+
+    .quick-label-top {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .quick-label-main {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    /* Section Headings */
+    .section-block {
+      margin: 16px 14px 0;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--brand-navy);
+    }
+
+    .section-bar {
+      width: 4px;
+      height: 18px;
+      border-radius: 4px;
+      background: var(--brand-blue);
+    }
+
+    .discount-pill {
+      background: #fff0e6;
+      color: var(--accent-orange);
+      border: 1px solid #ffd2b3;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    /* 3-Column Visual Grid */
+    .visual-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .tile-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .tile-card:active {
+      transform: scale(0.97);
+    }
+
+    .tile-card:hover {
+      box-shadow: var(--shadow-md);
+    }
+
+    .tile-art {
+      height: 86px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+      color: #fff;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .art-mystery { background: linear-gradient(145deg, #1b1464, #0984e3); }
+    .art-premium { background: linear-gradient(145deg, #0f2027, #2c5364); }
+    .art-combo { background: linear-gradient(145deg, #4a00e0, #8e2de2); }
+    .art-weekly-offer { background: linear-gradient(145deg, #005c97, #363795); }
+    .art-uid { background: linear-gradient(145deg, #141e30, #243b55); }
+    .art-mw { background: linear-gradient(145deg, #2b1055, #7597de); }
+    .art-lup { background: linear-gradient(145deg, #1d4350, #a43931); }
+    .art-evo { background: linear-gradient(145deg, #0f3443, #34e89e); }
+    .art-pack { background: linear-gradient(145deg, #0b74d1, #00c6ff); }
+
+    .tile-badge-top {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      background: rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(4px);
+      color: #ffe047;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 9px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 5px;
+    }
+
+    .tile-icon-emoji {
+      font-size: 26px;
+      line-height: 1;
+      margin-bottom: 4px;
+      filter: drop-shadow(0 3px 6px rgba(0,0,0,0.35));
+    }
+
+    .tile-art-label {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+      line-height: 1.15;
+    }
+
+    .tile-caption {
+      padding: 8px 6px;
+      text-align: center;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.25;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Diamond & Membership Price Grid */
+    .price-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .price-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.14s ease, border-color 0.14s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .price-card:hover {
+      border-color: var(--brand-blue);
+    }
+
+    .price-card:active {
+      transform: scale(0.98);
+    }
+
+    .off-tag {
+      position: absolute;
+      top: 9px;
+      right: 9px;
+      background: #ff2e63;
+      color: #fff;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 5px;
+    }
+
+    .off-tag.fixed-price {
+      background: var(--brand-blue);
+    }
+
+    .pack-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--brand-navy);
+      padding-right: 46px;
+      line-height: 1.25;
+    }
+
+    .pack-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .price-now {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--accent-orange);
+    }
+
+    .price-old {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 12px;
+      color: #8fa0b5;
+      text-decoration: line-through;
+      font-weight: 600;
+    }
+
+    .buy-mini-btn {
+      width: 100%;
+      background: #eef6ff;
+      color: var(--brand-blue);
+      border: 1px solid #cce3ff;
+      border-radius: 8px;
+      padding: 6px 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .price-card:hover .buy-mini-btn {
+      background: var(--brand-blue);
+      color: #fff;
+      border-color: var(--brand-blue);
+    }
+
+    /* Info / Tutorial / Contact Sections */
+    .info-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 10px;
+    }
+
+    .step-item {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 10px;
+      align-items: flex-start;
+    }
+
+    .step-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--brand-blue);
+      color: #fff;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .number-box {
+      background: #f6f9fc;
+      border: 1px dashed #9ec5ea;
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 8px;
+    }
+
+    .number-val {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--brand-navy);
+      letter-spacing: 0.5px;
+    }
+
+    .copy-btn {
+      background: var(--brand-blue);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    /* Floating Support Button */
+    .fab-support {
+      position: fixed;
+      right: max(14px, calc(50% - 226px));
+      bottom: 78px;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #0b74d1, #00a8e8);
+      color: #fff;
+      border: 3px solid #fff;
+      box-shadow: 0 6px 18px rgba(11, 116, 209, 0.4);
+      font-size: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 35;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      background: #ffffff;
+      border-top: 1px solid var(--border-soft);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 6px 4px 8px;
+      z-index: 40;
+      box-shadow: 0 -4px 16px rgba(14, 36, 68, 0.06);
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      color: var(--text-muted);
+      font-family: 'Plus Jakarta Sans', 'Hind Siliguri', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 4px 2px;
+      border-radius: 8px;
+    }
+
+    .nav-btn.active {
+      color: var(--brand-blue);
+      background: #f0f7ff;
+    }
+
+    .nav-icon {
+      font-size: 18px;
+      line-height: 1.1;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 20, 38, 0.62);
+      backdrop-filter: blur(3px);
+      z-index: 60;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 480px;
+      background: #fff;
+      border-radius: 20px 20px 0 0;
+      padding: 18px 16px 26px;
+      max-height: 90vh;
+      overflow-y: auto;
+      animation: slideUp 0.2s ease-out;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(35px); opacity: 0.6; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .modal-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--brand-navy);
+    }
+
+    .modal-close {
+      background: #f1f5f9;
+      border: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--text-main);
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 5px;
+    }
+
+    .form-input, .form-select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 14px;
+      font-family: inherit;
+      color: var(--text-main);
+      background: #fff;
+    }
+
+    .form-input:focus, .form-select:focus {
+      outline: none;
+      border-color: var(--brand-blue);
+    }
+
+    .pay-method-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .pay-choice {
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 9px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      background: #f8fafc;
+    }
+
+    .pay-choice.active.bkash {
+      border-color: #e2136e;
+      background: #fff0f6;
+      color: #e2136e;
+    }
+
+    .pay-choice.active.nagad {
+      border-color: #f36f21;
+      background: #fff4ec;
+      color: #f36f21;
+    }
+
+    .submit-order-btn {
+      width: 100%;
+      background: linear-gradient(135deg, var(--brand-blue), var(--brand-blue-dark));
+      color: #fff;
+      border: none;
+      border-radius: 11px;
+      padding: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      box-shadow: 0 5px 15px rgba(11, 116, 209, 0.3);
+    }
+
+    .order-history-item {
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 8px;
+      background: #f8fafc;
+      font-size: 12.5px;
+    }
+
+    .status-badge {
+      display: inline-block;
+      background: #e6f4ea;
+      color: #137333;
+      font-weight: 700;
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .toast {
+      position: fixed;
+      top: 66px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-12px);
+      background: #0e2444;
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      z-index: 80;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <!-- Top Header -->
+    <header class="top-header">
+      <div class="brand-box" onclick="switchTab('home')">
+        <!-- Leo Top Up Custom Logo SVG -->
+        <svg class="brand-logo-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Leo Top Up Logo">
+          <defs>
+            <linearGradient id="leoGrad" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#00a8e8" />
+              <stop offset="55%" stop-color="#0b74d1" />
+              <stop offset="100%" stop-color="#092042" />
+            </linearGradient>
+            <linearGradient id="gemGrad" x1="20" y1="14" x2="44" y2="38" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#ffe869" />
+              <stop offset="100%" stop-color="#ff6b00" />
+            </linearGradient>
+          </defs>
+          <path d="M32 4L56 14V32C56 46.5 45.8 56.8 32 61C18.2 56.8 8 46.5 8 32V14L32 4Z" fill="url(#leoGrad)" />
+          <polygon points="32,13 45,23 32,42 19,23" fill="url(#gemGrad)" stroke="#ffffff" stroke-width="2" />
+          <path d="M19 23H45M32 13L26 23L32 42L38 23L32 13Z" stroke="#ffffff" stroke-width="1.4" stroke-opacity="0.7" />
+          <rect x="11" y="43" width="42" height="13" rx="6.5" fill="#091a33" stroke="#70d6ff" stroke-width="1.2" />
+          <text x="32" y="52.5" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="8.5" letter-spacing="0.6">LEO TOPUP</text>
+        </svg>
+        <div class="brand-text-wrap">
+          <span class="brand-en">LEO <span>TOPUP</span></span>
+          <span class="brand-bn">লিও টপ আপ</span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button class="btn-share" type="button" onclick="openShareModal()" title="লিংক শেয়ার করুন">
+          🔗 শেয়ার
+        </button>
+        <button class="btn-login" id="loginBtn" type="button" onclick="openLoginModal()">
+          Login
+        </button>
+      </div>
+    </header>
+
+    <!-- Notice Bar -->
+    <div class="notice-bar" id="noticeBar">
+      <div class="notice-badge">
+        <span class="notice-dot"></span>
+        NOTICE
+      </div>
+      <div class="notice-marquee">
+        <span class="notice-text">
+          লিও টপ আপ (Leo Top Up)-এ রাত-দিন ২৪ ঘণ্টা অটো ও ফাস্ট ডায়মন্ড টপআপ চালু! সব ডায়মন্ডে ৫০% ডিসকাউন্ট, উইকলি ১২০ টাকা এবং মান্থলি সমান ৮০০ টাকা। বিকাশ ও নগদ নাম্বার: 01612963028
+        </span>
+      </div>
+      <button class="notice-close" type="button" onclick="document.getElementById('noticeBar').classList.add('hidden')" aria-label="Close notice">×</button>
+    </div>
+
+    <!-- HOME VIEW -->
+    <main id="view-home">
+      <!-- Promo Banner -->
+      <div class="promo-banner" onclick="openOrderModal('৫০০ ডায়মন্ড (50% OFF)', 180, 'Diamond Pack')">
+        <div class="promo-top-row">
+          <span class="promo-pill">⚡ BD SERVER • 24/7 INSTANT</span>
+          <div class="pay-badges">
+            <span class="pay-tag bkash">bKash</span>
+            <span class="pay-tag nagad">Nagad</span>
+          </div>
+        </div>
+        <div class="promo-title">লিও টপ আপে <span>৫০% ডিসকাউন্ট</span> ডায়মন্ড অফার!</div>
+        <div class="promo-sub">উইকলি ১২০ টাকা • মান্থলি সমান ৮০০ টাকা • বিকাশ ও নগদ: 01612963028</div>
+        <div class="promo-cta-row">
+          <button class="promo-btn" type="button">এখনই টপআপ করুন →</button>
+          <span class="pay-num promo-num" onclick="event.stopPropagation(); copyText('01612963028')">📞 01612963028</span>
+        </div>
+      </div>
+
+      <!-- Support & Group Row -->
+      <div class="quick-actions">
+        <button class="quick-btn" type="button" onclick="openSupportModal('Telegram Support')">
+          <div class="quick-icon tg">✈️</div>
+          <div>
+            <div class="quick-label-top">SUPPORT</div>
+            <div class="quick-label-main">Telegram</div>
+          </div>
+        </button>
+        <button class="quick-btn" type="button" onclick="openSupportModal('Official Group')">
+          <div class="quick-icon grp">👥</div>
+          <div>
+            <div class="quick-label-top">GROUP</div>
+            <div class="quick-label-main">Join Group</div>
+          </div>
+        </button>
+      </div>
+
+      <!-- OFFER Section -->
+      <section class="section-block">
+        <div class="section-head">
+          <div class="section-title">
+            <span class="section-bar"></span>
+            OFFER
+          </div>
+          <span class="discount-pill">50% OFF</span>
+        </div>
+
+        <div class="visual-grid">
+          <div class="tile-card" onclick="openOrderModal('Mystery Shop Offer', 150, 'Special Offer')">
+            <div class="tile-art art-mystery">
+              <span class="tile-badge-top">50% OFF</span>
+              <div class="tile-icon-emoji">🎁</div>
+              <div class="tile-art-label">MYSTERY SHOP</div>
+            </div>
+            <div class="tile-caption">Mystery shop offer</div>
+          </div>
+
+          <div class="tile-card" onclick="openOrderModal('Premium User Pass', 250, 'Special Offer')">
+            <div class="tile-art art-premium">
+              <span class="tile-badge-top">VIP</span>
+              <div class="tile-icon-emoji">👑</div>
+              <div class="tile-art-label">PREMIUM USERS</div>
+            </div>
+            <div class="tile-caption">Premium user</div>
+          </div>
+
+          <div class="tile-card" onclick="openOrderModal('Weekly + Monthly Combo', 920, 'Combo Offer')">
+            <div class="tile-art art-combo">
+              <span class="tile-badge-top">COMBO</span>
+              <div class="tile-icon-emoji">💎</div>
+              <div class="tile-art-label">W + M COMBO</div>
+            </div>
+            <div class="tile-caption">Weekly/monthly combo</div>
+          </div>
+
+          <div class="tile-card" onclick="openOrderModal('Weekly Membership (Special)', 120, 'Weekly Membership')">
+            <div class="tile-art art-weekly-offer">
+              <span class="tile-badge-top">৳120</span>
+              <div class="tile-icon-emoji">📦</div>
+              <div class="tile-art-label">OFFER WEEKLY</div>
+            </div>
+            <div class="tile-caption">Weekly Offer (৳120)</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TOPUP Section -->
+      <section class="section-block">
+        <div class="section-head">
+          <div class="section-title">
+            <span class="section-bar"></span>
+            Topup
+          </div>
+          <span class="discount-pill">BD SERVER</span>
+        </div>
+
+        <div class="visual-grid">
+          <div class="tile-card" onclick="openOrderModal('১১৫ ডায়মন্ড [BD Server]', 45, 'UID Topup')">
+            <div class="tile-art art-uid">
+              <span class="tile-badge-top">50% OFF</span>
+              <div class="tile-icon-emoji">🆔</div>
+              <div class="tile-art-label">UID TOPUP</div>
+            </div>
+            <div class="tile-caption">Uid Topup [BD SERVER]</div>
+          </div>
+
+          <div class="tile-card" onclick="openOrderModal('Monthly Membership', 800, 'Membership')">
+            <div class="tile-art art-mw">
+              <span class="tile-badge-top">৳800</span>
+              <div class="tile-icon-emoji">🎟️</div>
+              <div class="tile-art-label">MONTHLY / WEEKLY</div>
+            </div>
+            <div class="tile-caption">Monthly ৳800 / Weekly ৳120</div>
+          </div>
+
+          <div class="tile-card" onclick="openOrderModal('Level Up Pass [BD]', 80, 'Level Up Pass')">
+            <div class="tile-art art-lup">
+              <span class="tile-badge-top">50% OFF</span>
+              <div class="tile-icon-emoji">🚀</div>
+              <div class="tile-art-label">LEVEL UP PASS</div>
+            </div>
+            <div class="tile-caption">Level UP PASS [BD]</div>
+          </div>
+
+          <div class="tile-card" onclick="openOrderModal('Evo Access Pass (3 Days)', 40, 'Evo Access')">
+            <div class="tile-art art-evo">
+              <span class="tile-badge-top">50% OFF</span>
+              <div class="tile-icon-emoji">🔥</div>
+              <div class="tile-art-label">EVO ACCESS</div>
+            </div>
+            <div class="tile-caption">Evo Access Pass</div>
+          </div>
+
+          <div class="tile-card" onclick="openOrderModal('২৫৩০ ডায়মন্ড [BD Server]', 880, 'UID Topup')">
+            <div class="tile-art art-pack">
+              <span class="tile-badge-top">50% OFF</span>
+              <div class="tile-icon-emoji">💠</div>
+              <div class="tile-art-label">MEGA PACK</div>
+            </div>
+            <div class="tile-caption">Mega Diamond Pack</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Membership Price List (Weekly 120, Monthly 800) -->
+      <section class="section-block">
+        <div class="section-head">
+          <div class="section-title">
+            <span class="section-bar"></span>
+            Membership (উইকলি ও মান্থলি)
+          </div>
+          <span class="discount-pill">INSTANT</span>
+        </div>
+
+        <div class="price-grid">
+          <div class="price-card" onclick="openOrderModal('Weekly Membership', 120, 'Membership')">
+            <span class="off-tag fixed-price">৳120</span>
+            <div>
+              <div class="pack-title">Weekly Membership</div>
+              <div class="pack-sub">৭ দিনে মোট ৪৫০ ডায়মন্ড</div>
+            </div>
+            <div class="price-row">
+              <span class="price-now">৳120</span>
+            </div>
+            <button class="buy-mini-btn" type="button">কিনুন (৳120)</button>
+          </div>
+
+          <div class="price-card" onclick="openOrderModal('Monthly Membership', 800, 'Membership')">
+            <span class="off-tag fixed-price">৳800</span>
+            <div>
+              <div class="pack-title">Monthly Membership</div>
+              <div class="pack-sub">৩০ দিনে মোট ২৬১০ ডায়মন্ড</div>
+            </div>
+            <div class="price-row">
+              <span class="price-now">৳800</span>
+            </div>
+            <button class="buy-mini-btn" type="button">কিনুন (৳800)</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- All Diamonds (50% Discount) -->
+      <section class="section-block">
+        <div class="section-head">
+          <div class="section-title">
+            <span class="section-bar"></span>
+            All Diamonds (৫০% ডিসকাউন্ট)
+          </div>
+          <span class="discount-pill">50% OFF</span>
+        </div>
+
+        <div class="price-grid" id="diamondGrid"></div>
+      </section>
+    </main>
+
+    <!-- TUTORIAL VIEW -->
+    <main id="view-tutorial" class="section-block hidden">
+      <div class="section-head">
+        <div class="section-title">
+          <span class="section-bar"></span>
+          কিভাবে টপআপ করবেন? (Tutorial)
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div class="step-item">
+          <div class="step-num">1</div>
+          <div>
+            <strong>প্যাকেজ বা ডায়মন্ড সিলেক্ট করুন:</strong> Home অথবা TopUp ট্যাব থেকে পছন্দের ডায়মন্ড, উইকলি (১২০ টাকা) বা মান্থলি (৮০০ টাকা) প্যাকের ওপর চাপ দিন।
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">2</div>
+          <div>
+            <strong>Free Fire UID দিন:</strong> আপনার সঠিক Player UID ও মোবাইল/TrxID বক্সে লিখুন।
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">3</div>
+          <div>
+            <strong>বিকাশ বা নগদে পেমেন্ট করুন:</strong> আমাদের অফিসিয়াল নাম্বার <strong>01612963028</strong> (Send Money)-এ নির্ধারিত টাকা পাঠিয়ে Order Confirm করুন।
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">4</div>
+          <div>
+            <strong>ডায়মন্ড বুঝে নিন:</strong> সাধারণত ২–১০ মিনিটের মধ্যে আপনার গেম আইডিতে ডায়মন্ড যুক্ত হয়ে যাবে।
+          </div>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <strong>আপনার সাম্প্রতিক অর্ডারসমূহ (Order History):</strong>
+        <div id="orderHistoryList" style="margin-top: 8px;"></div>
+      </div>
+    </main>
+
+    <!-- TOPUP ALL PACKAGES VIEW -->
+    <main id="view-topup" class="section-block hidden">
+      <div class="section-head">
+        <div class="section-title">
+          <span class="section-bar"></span>
+          সব প্যাকেজ ও মেম্বারশিপ
+        </div>
+        <span class="discount-pill">50% OFF</span>
+      </div>
+      <div class="price-grid" id="allPackagesGrid"></div>
+    </main>
+
+    <!-- CONTACT US VIEW -->
+    <main id="view-contact" class="section-block hidden">
+      <div class="section-head">
+        <div class="section-title">
+          <span class="section-bar"></span>
+          Contact Us — লিও টপ আপ
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div style="font-weight: 700; font-size: 15px; color: var(--brand-navy);">বিকাশ ও নগদ পেমেন্ট নাম্বার</div>
+        <div style="font-size: 12.5px; color: var(--text-muted); margin-top: 2px;">উভয় নাম্বারেই Send Money ২৪ ঘণ্টা সচল রয়েছে:</div>
+
+        <div class="number-box">
+          <div>
+            <div style="font-size: 11px; font-weight: 700; color: #e2136e;">bKash Personal / Agent</div>
+            <div class="number-val">01612963028</div>
+          </div>
+          <button class="copy-btn" type="button" onclick="copyText('01612963028')">Copy</button>
+        </div>
+
+        <div class="number-box">
+          <div>
+            <div style="font-size: 11px; font-weight: 700; color: #f36f21;">Nagad Personal / Agent</div>
+            <div class="number-val">01612963028</div>
+          </div>
+          <button class="copy-btn" type="button" onclick="copyText('01612963028')">Copy</button>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div style="font-weight: 700; font-size: 15px; margin-bottom: 8px;">সরাসরি সাপোর্ট ও শেয়ার</div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button class="btn-login" type="button" onclick="openSupportModal('Telegram Support')">✈️ Telegram Support</button>
+          <button class="btn-share" type="button" onclick="openShareModal()">🔗 বন্ধুদের শেয়ার করুন</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Floating Support Button -->
+    <button class="fab-support" type="button" onclick="openSupportModal('Live Support')" title="Support">🎧</button>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <button class="nav-btn active" id="nav-home" type="button" onclick="switchTab('home')">
+        <span class="nav-icon">🏠</span>
+        <span>Home</span>
+      </button>
+      <button class="nav-btn" id="nav-tutorial" type="button" onclick="switchTab('tutorial')">
+        <span class="nav-icon">▶️</span>
+        <span>Tutorial</span>
+      </button>
+      <button class="nav-btn" id="nav-topup" type="button" onclick="switchTab('topup')">
+        <span class="nav-icon">⊞</span>
+        <span>TopUp</span>
+      </button>
+      <button class="nav-btn" id="nav-contact" type="button" onclick="switchTab('contact')">
+        <span class="nav-icon">🎧</span>
+        <span>Contact Us</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ORDER MODAL -->
+  <div class="modal-backdrop" id="orderModal" onclick="if(event.target===this)closeModal('orderModal')">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div class="modal-title" id="orderModalTitle">ডায়মন্ড অর্ডার করুন</div>
+        <button class="modal-close" type="button" onclick="closeModal('orderModal')">×</button>
+      </div>
+      <form id="orderForm" onsubmit="submitOrder(event)">
+        <div class="form-group">
+          <label class="form-label">সিলেক্টেড প্যাকেজ ও মূল্য</label>
+          <input type="text" class="form-input" id="orderItemSummary" readonly style="background:#f8fafc; font-weight:700;" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Free Fire Player UID *</label>
+          <input type="text" class="form-input" id="ffUidInput" placeholder="যেমন: 1234567890" required pattern="[0-9]{5,15}" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">পেমেন্ট মেথড (বিকাশ / নগদ)</label>
+          <div class="pay-method-grid">
+            <div class="pay-choice bkash active" id="payBkash" onclick="selectPayMethod('bKash')">bKash</div>
+            <div class="pay-choice nagad" id="payNagad" onclick="selectPayMethod('Nagad')">Nagad</div>
+          </div>
+          <div class="number-box" style="margin-top:6px;">
+            <div>
+              <div style="font-size:11px; color:var(--text-muted); font-weight:700;" id="payMethodHint">bKash নাম্বারে টাকা পাঠান:</div>
+              <div class="number-val">01612963028</div>
+            </div>
+            <button class="copy-btn" type="button" onclick="copyText('01612963028')">Copy</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">যে নাম্বার থেকে টাকা পাঠিয়েছেন বা TrxID *</label>
+          <input type="text" class="form-input" id="senderInfoInput" placeholder="যেমন: 017XXXXXXXX বা TrxID" required />
+        </div>
+
+        <button class="submit-order-btn" type="submit">অর্ডার কনফার্ম করুন</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- LOGIN MODAL -->
+  <div class="modal-backdrop" id="loginModal" onclick="if(event.target===this)closeModal('loginModal')">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div class="modal-title">লিও টপ আপ অ্যাকাউন্ট (Login)</div>
+        <button class="modal-close" type="button" onclick="closeModal('loginModal')">×</button>
+      </div>
+      <form onsubmit="submitLogin(event)">
+        <div class="form-group">
+          <label class="form-label">মোবাইল নাম্বার বা ইমেইল</label>
+          <input type="text" class="form-input" id="loginPhoneInput" placeholder="01XXXXXXXXX" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">পাসওয়ার্ড</label>
+          <input type="password" class="form-input" id="loginPassInput" placeholder="••••••••" required />
+        </div>
+        <button class="submit-order-btn" type="submit">লগইন করুন</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- SUPPORT MODAL -->
+  <div class="modal-backdrop" id="supportModal" onclick="if(event.target===this)closeModal('supportModal')">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div class="modal-title" id="supportModalTitle">সাপোর্ট সেন্টার</div>
+        <button class="modal-close" type="button" onclick="closeModal('supportModal')">×</button>
+      </div>
+      <p style="font-size:13.5px; color:var(--text-main); margin-bottom:10px;">
+        টপআপ বা পেমেন্ট সংক্রান্ত যেকোনো প্রয়োজনে আমাদের বিকাশ/নগদ নাম্বার <strong>01612963028</strong> অথবা নিচের মেসেজ বক্স ব্যবহার করুন:
+      </p>
+      <div class="form-group">
+        <label class="form-label">আপনার প্রশ্ন বা অর্ডার ID লিখুন</label>
+        <input type="text" class="form-input" id="supportMsgInput" placeholder="যেমন: আমার UID টপআপ চেক করুন..." />
+      </div>
+      <button class="submit-order-btn" type="button" onclick="sendSupportMessage()">সাপোর্টে পাঠান</button>
+    </div>
+  </div>
+
+  <!-- SHARE MODAL -->
+  <div class="modal-backdrop" id="shareModal" onclick="if(event.target===this)closeModal('shareModal')">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div class="modal-title">বন্ধুদের সাথে লিও টপ আপ শেয়ার করুন</div>
+        <button class="modal-close" type="button" onclick="closeModal('shareModal')">×</button>
+      </div>
+      <p style="font-size:13px; color:var(--text-muted); margin-bottom:10px;">
+        নিচের লিংক বা বার্তাটি কপি করে বন্ধুদের পাঠান এবং ওয়েবসাইটটি প্রচার করুন:
+      </p>
+      <div class="form-group">
+        <textarea class="form-input" id="shareTextArea" rows="3" readonly>লিও টপ আপ (Leo Top Up) — Free Fire ডায়মন্ডে ৫০% ডিসকাউন্ট! উইকলি ১২০ টাকা ও মান্থলি সমান ৮০০ টাকা। বিকাশ ও নগদ: 01612963028</textarea>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button class="submit-order-btn" type="button" onclick="copyShareText()">মেসেজ কপি করুন</button>
+        <button class="btn-share" style="padding:12px 14px; font-size:13px;" type="button" onclick="nativeShare()">শেয়ার</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toastBox"></div>
+
+  <script>
+    const diamondPacks = [
+      { name: "২৫ ডায়মন্ড", sub: "BD Server UID", orig: 20, now: 10 },
+      { name: "৫০ ডায়মন্ড", sub: "BD Server UID", orig: 40, now: 20 },
+      { name: "১১৫ ডায়মন্ড", sub: "BD Server UID", orig: 90, now: 45 },
+      { name: "২৪০ ডায়মন্ড", sub: "BD Server UID", orig: 180, now: 90 },
+      { name: "৫০০ ডায়মন্ড", sub: "BD Server UID", orig: 360, now: 180 },
+      { name: "১০১০ ডায়মন্ড", sub: "BD Server UID", orig: 720, now: 360 },
+      { name: "২০৫০ ডায়মন্ড", sub: "BD Server UID", orig: 1440, now: 720 },
+      { name: "৫০৬০ ডায়মন্ড", sub: "BD Server UID", orig: 3600, now: 1800 }
+    ];
+
+    const membershipPacks = [
+      { name: "Weekly Membership", sub: "৭ দিন • ৳120", orig: null, now: 120, fixed: true },
+      { name: "Monthly Membership", sub: "৩০ দিন • সমান ৳800", orig: null, now: 800, fixed: true }
+    ];
+
+    let currentOrder = { item: "", price: 0, category: "", payMethod: "bKash" };
+    let orders = [
+      { id: "LEO-8421", item: "Monthly Membership", price: 800, uid: "2491837465", method: "bKash", status: "Completed" },
+      { id: "LEO-8422", item: "Weekly Membership", price: 120, uid: "3918274650", method: "Nagad", status: "Completed" }
+    ];
+
+    function renderPacks() {
+      const dGrid = document.getElementById("diamondGrid");
+      const allGrid = document.getElementById("allPackagesGrid");
+
+      dGrid.innerHTML = diamondPacks.map(p => `
+        <div class="price-card" onclick="openOrderModal('${p.name} (50% OFF)', ${p.now}, 'Diamond')">
+          <span class="off-tag">50% OFF</span>
+          <div>
+            <div class="pack-title">${p.name}</div>
+            <div class="pack-sub">${p.sub}</div>
+          </div>
+          <div class="price-row">
+            <span class="price-now">৳${p.now}</span>
+            <span class="price-old">৳${p.orig}</span>
+          </div>
+          <button class="buy-mini-btn" type="button">টপআপ করুন (৳${p.now})</button>
+        </div>
+      `).join("");
+
+      const combined = [
+        ...membershipPacks.map(m => `
+          <div class="price-card" onclick="openOrderModal('${m.name}', ${m.now}, 'Membership')">
+            <span class="off-tag fixed-price">৳${m.now}</span>
+            <div>
+              <div class="pack-title">${m.name}</div>
+              <div class="pack-sub">${m.sub}</div>
+            </div>
+            <div class="price-row">
+              <span class="price-now">৳${m.now}</span>
+            </div>
+            <button class="buy-mini-btn" type="button">কিনুন (৳${m.now})</button>
+          </div>
+        `),
+        ...diamondPacks.map(p => `
+          <div class="price-card" onclick="openOrderModal('${p.name} (50% OFF)', ${p.now}, 'Diamond')">
+            <span class="off-tag">50% OFF</span>
+            <div>
+              <div class="pack-title">${p.name}</div>
+              <div class="pack-sub">${p.sub}</div>
+            </div>
+            <div class="price-row">
+              <span class="price-now">৳${p.now}</span>
+              <span class="price-old">৳${p.orig}</span>
+            </div>
+            <button class="buy-mini-btn" type="button">টপআপ করুন (৳${p.now})</button>
+          </div>
+        `)
+      ];
+
+      allGrid.innerHTML = combined.join("");
+      renderOrderHistory();
+    }
+
+    function renderOrderHistory() {
+      const box = document.getElementById("orderHistoryList");
+      if (!box) return;
+      if (!orders.length) {
+        box.innerHTML = '<div style="font-size:12.5px; color:var(--text-muted);">এখনো কোনো অর্ডার নেই।</div>';
+        return;
+      }
+      box.innerHTML = orders.map(o => `
+        <div class="order-history-item">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+            <strong>#${o.id} • ${o.item}</strong>
+            <span class="status-badge">${o.status}</span>
+          </div>
+          <div style="color:var(--text-muted);">
+            UID: <strong>${o.uid}</strong> • মূল্য: <strong>৳${o.price}</strong> (${o.method} → 01612963028)
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function switchTab(tab) {
+      ["home", "tutorial", "topup", "contact"].forEach(t => {
+        document.getElementById("view-" + t).classList.toggle("hidden", t !== tab);
+        document.getElementById("nav-" + t).classList.toggle("active", t === tab);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openOrderModal(itemName, price, category) {
+      currentOrder = { item: itemName, price: price, category: category, payMethod: "bKash" };
+      document.getElementById("orderModalTitle").textContent = itemName;
+      document.getElementById("orderItemSummary").value = `${itemName} — মূল্য: ৳${price}`;
+      document.getElementById("ffUidInput").value = "";
+      document.getElementById("senderInfoInput").value = "";
+      selectPayMethod("bKash");
+      document.getElementById("orderModal").classList.add("open");
+    }
+
+    function selectPayMethod(method) {
+      currentOrder.payMethod = method;
+      document.getElementById("payBkash").classList.toggle("active", method === "bKash");
+      document.getElementById("payNagad").classList.toggle("active", method === "Nagad");
+      document.getElementById("payMethodHint").textContent = `${method} নাম্বারে টাকা পাঠান (Send Money):`;
+    }
+
+    function submitOrder(e) {
+      e.preventDefault();
+      const uid = document.getElementById("ffUidInput").value.trim();
+      const sender = document.getElementById("senderInfoInput").value.trim();
+      const newId = "LEO-" + Math.floor(1000 + Math.random() * 9000);
+
+      orders.unshift({
+        id: newId,
+        item: currentOrder.item,
+        price: currentOrder.price,
+        uid: uid,
+        method: currentOrder.payMethod,
+        status: "Processing"
+      });
+
+      renderOrderHistory();
+      closeModal("orderModal");
+      showToast(`অর্ডার #${newId} গ্রহণ করা হয়েছে! UID: ${uid} (৳${currentOrder.price})`);
+    }
+
+    function openLoginModal() {
+      document.getElementById("loginModal").classList.add("open");
+    }
+
+    function submitLogin(e) {
+      e.preventDefault();
+      const phone = document.getElementById("loginPhoneInput").value.trim();
+      const btn = document.getElementById("loginBtn");
+      btn.textContent = phone;
+      btn.classList.add("logged-in");
+      closeModal("loginModal");
+      showToast("লিও টপ আপ অ্যাকাউন্টে লগইন সফল হয়েছে!");
+    }
+
+    function openSupportModal(title) {
+      document.getElementById("supportModalTitle").textContent = title + " — লিও টপ আপ";
+      document.getElementById("supportMsgInput").value = "";
+      document.getElementById("supportModal").classList.add("open");
+    }
+
+    function sendSupportMessage() {
+      const msg = document.getElementById("supportMsgInput").value.trim();
+      if (!msg) {
+        showToast("অনুগ্রহ করে আপনার বার্তা লিখুন।");
+        return;
+      }
+      closeModal("supportModal");
+      showToast("আপনার বার্তা সাপোর্টে পাঠানো হয়েছে (01612963028)।");
+    }
+
+    function openShareModal() {
+      document.getElementById("shareModal").classList.add("open");
+    }
+
+    function copyShareText() {
+      const txt = document.getElementById("shareTextArea").value;
+      copyText(txt, "শেয়ার মেসেজ কপি হয়েছে!");
+    }
+
+    function nativeShare() {
+      const txt = document.getElementById("shareTextArea").value;
+      if (navigator.share) {
+        navigator.share({ title: "লিও টপ আপ (Leo Top Up)", text: txt }).catch(() => {});
+      } else {
+        copyText(txt, "শেয়ার মেসেজ কপি হয়েছে!");
+      }
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    function copyText(text, customMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).catch(() => {});
+      }
+      showToast(customMsg || `কপি হয়েছে: ${text}`);
+    }
+
+    let toastTimer;
+    function showToast(message) {
+      const toast = document.getElementById("toastBox");
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
+    }
+
+    renderPacks();
+  </script>
+
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch((error) => {
+          console.warn("Service worker registration failed:", error);
+        });
+      });
+    }
+  </script>
+
+</body>
+</html>
